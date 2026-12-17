@@ -133,4 +133,77 @@ header .search input { line-height: 1.2 }
   header .shell .actions { grid-row: 2; grid-column: 2 / -1; justify-content: end; gap: 4px }
   header .shell .search { grid-row: 3; grid-column: 1 / -1 }
 }
-@media print { .tl-home, .tutorial-switcher { display: none } }
+@media print {
+  .tl-home, .tutorial-switcher { display: none }
+  html:has(> body > :is(.workspace, .shell.body)),
+  body:has(> :is(.workspace, .shell.body)),
+  body > :is(.workspace, .shell.body) {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* Keep the main native scrollbar, sidebars and glossary reader below the header. */
+html:has(> body > :is(.workspace, .shell.body)) {
+  height: 100%;
+  height: 100dvh;
+  overflow: clip;
+}
+body:has(> :is(.workspace, .shell.body)) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: 100dvh;
+  overflow: clip;
+}
+body:has(> :is(.workspace, .shell.body)) > header {
+  position: relative;
+  top: auto;
+  flex: none;
+  width: 100%;
+}
+body > :is(.workspace, .shell.body) {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+}
+body > .shell.body { scroll-padding-top: 16px }
+body > .workspace main,
+body > .workspace main [id],
+body > .workspace main :focus-visible { scroll-margin-top: 22px }
+body > .workspace > main:focus-visible { outline-offset: -2px }
+body:has(dialog[open]) > :is(.workspace, .shell.body) { overflow: hidden }
+body > .workspace > .outline,
+body > .shell.body > aside { top: 0 }
+.outline, .page-toc { overscroll-behavior: contain }
+@media (min-width: 1201px) and (orientation: landscape) {
+  .page-toc {
+    top: 28px;
+    max-height: max(0px, calc(100dvh - var(--appbar-height) - 100px));
+  }
+}
+@media (max-width: 900px) {
+  body > .workspace > .outline {
+    top: 0;
+    max-height: min(60dvh, 530px, max(0px, calc(100dvh - var(--appbar-height))));
+  }
+}
+#reader[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#reader .reader-head {
+  position: static;
+  flex: none;
+}
+#reader #content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
