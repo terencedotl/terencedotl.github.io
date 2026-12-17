@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>UI/UX Glossary</title>
+  <link rel="icon" href="mark.svg">
+  <script>
+    // Restore the palette before the first paint, even while the handbook loads.
+    try {
+      const saved = localStorage.getItem('uiux-glossary:theme') ?? localStorage.getItem('uiux-atlas:theme')
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
+    } catch { /* System colors still work without storage. */ }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="../site-nav.css">
+  <script defer src="../site-nav.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to terms</a>
+  <header>
+    <div class="shell">
+      <div class="identity">
+        <button class="round" id="menu" aria-label="Browse topics" aria-haspopup="dialog" data-icon="menu"></button>
+        <a class="tl-home" href="../../index.html" aria-label="Terence.L home" title="Terence.L home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 40"><g transform="translate(-2 36) skewX(-11) scale(.05 -.05)" fill="#222628"><path d="M236 0H191Q177 0 177 14V570Q177 579 167 579H31Q16 579 16 593V629Q16 643 31 643H396Q411 643 411 629V593Q411 579 396 579H260Q250 579 250 570V14Q250 0 236 0Z"/><rect x="390" width="77" height="148" rx="14" fill="#86530c"/><path transform="translate(540)" d="M414 0H93Q79 0 79 14V629Q79 643 93 643H138Q152 643 152 629V75Q152 66 162 66H414Q428 66 428 51V14Q428 0 414 0Z"/></g></svg></a>
+        <a class="brand" href="./">UI/UX Glossary</a>
+      </div>
+      <details class="tutorial-switcher" lang="en">
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l5 15"/></svg>Tutorials</summary>
+        <div class="tutorial-links" role="navigation" aria-label="Tutorials">
+          <a href="../index.html">All tutorials</a>
+          <a href="../typescript-startup/index.html">TypeScript Startup</a>
+          <a href="../typescript-agent-notes/index.html">TypeScript Agent Notes</a>
+          <a href="../uiux-glossary/index.html" aria-current="true">UI/UX Glossary</a>
+        </div>
+      </details>
+      <div class="search" role="search">
+        <span data-icon="search"></span>
+        <input type="search" id="search" aria-label="Search in Chinese or English" aria-keyshortcuts="/"
+          placeholder="Search terms" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+        <button class="round" id="clear" aria-label="Clear search" data-icon="close" hidden></button>
+      </div>
+      <div class="actions">
+        <button id="about" aria-label="Handbook" aria-haspopup="dialog"><span data-icon="book"></span><span>Handbook</span></button>
+        <span class="toolbar-select">
+          <select id="theme" aria-label="Color theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell body">
+    <aside>
+      <nav aria-labelledby="topics-title">
+        <div class="nav-title">
+          <h2 id="topics-title">Topics</h2>
+          <button class="round" id="close-nav" aria-label="Close topics" data-icon="close"></button>
+        </div>
+        <div id="topics"></div>
+      </nav>
+    </aside>
+    <main>
+      <p id="error" hidden>Could not load the handbook. Refresh the page to try again.</p>
+      <noscript>Enable JavaScript to browse the glossary or <a href="handbook.md">read the handbook</a>.</noscript>
+      <section id="playground" aria-label="Interactive examples" hidden>
+        <div class="intro">
+          <div aria-live="polite" aria-atomic="true" id="feature"></div>
+          <div class="pager">
+            <button class="round" id="previous" aria-label="Previous demo" data-icon="left"></button>
+            <div id="steps" aria-hidden="true"></div>
+            <button class="round" id="next" aria-label="Next demo" data-icon="right"></button>
+          </div>
+        </div>
+        <div id="stage" class="stage"></div>
+      </section>
+      <div id="catalog" tabindex="-1">
+        <div class="heading">
+          <h1 id="summary" aria-live="polite"></h1>
+          <div class="views" role="group" aria-label="View">
+            <button class="round" aria-label="Grid view" aria-pressed="true" data-icon="grid"></button>
+            <button class="round" aria-label="List view" aria-pressed="false" data-icon="list"></button>
+          </div>
+        </div>
+        <div id="entries"></div>
+        <div class="empty" hidden>
+          <span data-icon="search"></span>
+          <h2>No matching terms</h2>
+          <p>Try a different Chinese or English expression.</p>
+          <button class="filled" id="reset">Show all terms</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="drawer" aria-labelledby="topics-title" closedby="any"></dialog>
+  <dialog id="reader" aria-labelledby="reader-title" closedby="any">
+    <div class="reader-head">
+      <span id="context"></span>
+      <button class="round" id="dismiss" aria-label="Close" data-icon="close" autofocus></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

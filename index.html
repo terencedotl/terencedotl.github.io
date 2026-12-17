@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Terence.L builds tools for coding agents. Explore pi-session-trimmer and pi-freehand with interactive examples of image recall and token usage.">
+  <title>Terence.L — Tools for coding agents</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="assets/studio.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="house.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body id="index">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="day" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="6.5"/>
+      <path d="M16 1v5m0 20v5M1 16h5m20 0h5M5.4 5.4 9 9m14 14 3.6 3.6M5.4 26.6 9 23m14-14 3.6-3.6"/>
+    </symbol>
+    <symbol id="night" viewBox="0 0 32 32">
+      <path d="M14 3a13 13 0 1 0 15 16A12 12 0 0 1 14 3Z"/>
+      <path d="M23 3v8m-4-4h8"/>
+    </symbol>
+  </svg>
+  <header class="header inset">
+    <a class="logo" href="#index" aria-label="Terence.L home"><img src="assets/mark.svg" width="52" height="40" alt=""></a>
+    <nav aria-label="Main navigation">
+      <a href="#plugins">Plugins</a>
+      <a href="#skills">Skills</a>
+      <a href="tutorials/index.html">Tutorials</a>
+      <a class="cut" href="https://github.com/terencedotl">GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Terence<span>.</span>L</h1>
+        <p>I build tools for coding agents. My plugins help Pi recall images and show you how each task uses tokens.</p>
+        <a class="cut" href="#plugins">Explore plugins <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="section-drawing" role="img" aria-label="An open concrete studio with floor-to-ceiling garden windows behind a sunken lounge. A narrow skylight in the flat concrete roof lights the worktable between the kitchen and the raised bed.">
+        <img class="studio" src="assets/studio.webp" alt="" width="1774" height="887" fetchpriority="high">
+        <img id="chair" src="assets/chair.webp" alt="" hidden>
+        <img id="routine" src="assets/routine.webp" alt="" hidden>
+        <img id="reader" src="assets/reading.webp" alt="" hidden>
+        <img id="sleep" src="assets/sleep.webp" alt="" hidden>
+        <canvas id="house" width="1774" height="760" hidden></canvas>
+        <svg class="sun-path" viewBox="0 -72 1774 832" aria-hidden="true">
+          <g id="stars" fill="#f3f6ff" opacity="0"></g>
+          <path id="orbit" d="M712 104Q1130 -142 1548 104" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="7 9"/>
+          <g id="sun" transform="translate(913 14)">
+            <circle r="25" fill="#b47c12"/>
+            <circle class="handle" r="25"/>
+          </g>
+          <g id="moon" opacity="0">
+            <path fill="#fff6d7" d="M8-33A34 34 0 1 0 34 6 30 30 0 0 1 8-33Z"/>
+            <circle class="handle" r="34"/>
+          </g>
+        </svg>
+      </div>
+      <div class="daylight" hidden>
+        <div class="clock">
+          <svg class="icon" aria-hidden="true"><use href="#day"/></svg>
+          <span id="hour" aria-hidden="true">09:00</span>
+          <button id="play" aria-label="Play day and night" title="Play day and night">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5 19 12 8 19Z"/><path class="pause" d="M8 5v14M16 5v14"/></svg>
+          </button>
+        </div>
+        <div class="timeline">
+          <div class="scale" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+          <input id="time" type="range" min="0" max="1440" value="540" step="5" aria-label="Time at home and in both plugin examples" aria-valuetext="09:00">
+        </div>
+      </div>
+    </section>
+    <section id="plugins" class="inset" aria-labelledby="plugins-title">
+      <h2 id="plugins-title">Pi plugins</h2>
+      <div class="projects">
+        <article id="pi-session-trimmer" aria-labelledby="trimmer-title">
+          <figure>
+            <img src="assets/desk.webp" alt="The studio desk in the morning light" width="480" height="352">
+            <canvas id="desk" width="480" height="352" aria-label="The desk under the skylight" role="img" hidden></canvas>
+            <figcaption hidden><time>09:00</time></figcaption>
+          </figure>
+          <div>
+            <h3 id="trimmer-title">pi-session-trimmer</h3>
+            <p>Replace repeated images in a request with references. Pi can recall the originals from the session when it needs them.</p>
+            <div class="actions">
+              <button aria-expanded="false" aria-controls="trimmer" hidden>Try trimming <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+              <a href="https://github.com/terencedotl/pi-session-trimmer" aria-label="GitHub repository for pi-session-trimmer">GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <div id="trimmer" class="demo" role="region" aria-labelledby="trimmer-heading" hidden>
+          <div>
+            <h4 id="trimmer-heading">Image recall</h4>
+            <p id="image-status" aria-live="polite" aria-atomic="true">
+              <span>This sample request contains three copies of the same studio image.</span>
+              <span>One image and two references remain in the request. The originals are still in session history.</span>
+              <span>Pi recalled the two originals from the session. All three images are visible again.</span>
+            </p>
+            <button class="cut" id="trim"><span>Trim duplicates</span><span>Recall images</span></button>
+          </div>
+          <div class="copies" aria-hidden="true">
+            <img src="assets/desk.webp" alt="">
+            <div><span>Reference</span><img src="assets/desk.webp" alt=""></div>
+            <div><span>Reference</span><img src="assets/desk.webp" alt=""></div>
+          </div>
+        </div>
+        <article id="pi-freehand" aria-labelledby="freehand-title">
+          <figure>
+            <img src="assets/lounge.webp" alt="A low sofa beside a garden window overlooking a maple tree" width="480" height="358">
+            <canvas id="library" width="480" height="358" aria-label="The sunken lounge by the garden windows" role="img" hidden></canvas>
+            <figcaption hidden><time>09:00</time></figcaption>
+          </figure>
+          <div>
+            <h3 id="freehand-title">pi-freehand</h3>
+            <p>Shorten Pi’s built-in documentation guide and see token usage, elapsed time and estimated context use in your terminal.</p>
+            <div class="actions">
+              <button aria-expanded="false" aria-controls="freehand" hidden>Try the meter <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+              <span>Local preview</span>
+            </div>
+          </div>
+        </article>
+        <div id="freehand" class="demo" role="region" aria-labelledby="meter-heading" hidden>
+          <div>
+            <h4 id="meter-heading">Sample run</h4>
+            <p>Pick a step to see the time of day and the totals so far.</p>
+            <div class="steps" role="group" aria-label="Sample task step">
+              <button aria-pressed="true">Read file</button>
+              <button aria-pressed="false">Edit code</button>
+              <button aria-pressed="false">Run tests</button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <dl class="readings">
+              <div><dt>Input tokens</dt><dd></dd></div>
+              <div><dt>Output tokens</dt><dd></dd></div>
+              <div><dt>Elapsed</dt><dd></dd></div>
+            </dl>
+            <div class="usage"><span>Estimated context</span><span id="usage"></span></div>
+            <meter aria-label="Estimated context use in tokens" min="0" max="32000" value="0"></meter>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="skills" class="inset" aria-labelledby="skills-title">
+      <h2 id="skills-title">Agent skills</h2>
+      <details><summary>Notion PARA</summary><p>Organize notes, tasks and projects in Notion using PARA.</p></details>
+      <details><summary>Home Repo Setup</summary><p>Set up a shared repository to coordinate work across independent projects.</p></details>
+      <details><summary>Manage Releases</summary><p>Check versions and prepare releases for GitHub and npm.</p></details>
+      <details><summary>Material 3 Expressive UI</summary><p>Apply Material 3 Expressive design guidance when building interfaces.</p></details>
+    </section>
+  </main>
+  <footer class="inset" id="contact">
+    <a href="https://github.com/terencedotl">Terence.L on GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#index">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>

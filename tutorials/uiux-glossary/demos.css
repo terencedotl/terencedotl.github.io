@@ -1,0 +1,138 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 308px;
+  background: var(--tonal);
+  border-radius: 30px 30px 30px 8px;
+  color: var(--on-tonal);
+  overflow: clip;
+  container-type: inline-size;
+}
+.stage:has(.area) { padding-bottom: 36px }
+.area {
+  width: 160px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.ring {
+  position: absolute;
+  inset: -1px;
+  border: 2px dashed var(--primary);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  transition: background .2s;
+}
+.ring span {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  top: 4px;
+  left: 106%;
+  width: max-content;
+  color: var(--on-tonal);
+  font-weight: 600;
+  font-size: .875rem;
+}
+.ring span::before {
+  content: "";
+  height: 1.5px;
+  width: 25px;
+  transform: rotate(-30deg);
+  transform-origin: right center;
+  background: currentColor;
+  position: absolute;
+  right: 115%;
+}
+.token {
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: translate .42s var(--snap);
+}
+.token img { position: absolute; inset: 0; width: 100%; transition: rotate .4s var(--snap) }
+.token svg { width: 40px; height: 40px; position: relative; rotate: -22deg; stroke-width: 1.9; color: #221357 }
+.token:hover img { rotate: 20deg }
+.pressed .token { transition: none; cursor: grabbing }
+.marker {
+  display: none;
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--on-primary);
+  background: var(--primary);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.pressed:not(.dragging) .marker { display: block }
+.dragging .token img { rotate: 90deg }
+.dragging .ring { background: color-mix(in srgb, var(--page) 50%, transparent) }
+.pressed .ring span { visibility: hidden }
+.hint { position: absolute; bottom: 24px; font-weight: 550; text-align: center; pointer-events: none }
+.sample { display: grid; justify-items: center; align-content: center; flex: 1; gap: 16px; margin-top: 10px }
+.outer { width: min(240px, 84cqi); height: 150px; background: var(--primary); border-radius: 64px }
+.inner { display: grid; place-items: center; height: 100%; background: var(--lime); color: #221357; font-weight: 650 }
+.adjust {
+  display: flex;
+  width: 90%;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  justify-content: center;
+  font-weight: 600;
+  font-size: .9375rem;
+}
+.adjust input { accent-color: var(--primary); cursor: pointer; height: 44px; min-width: 0; flex: 1 }
+.adjust output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums }
+.signal { padding: 20px 44px; border-radius: 18px; background: var(--primary); color: var(--on-primary); font-size: 2rem; font-weight: 700 }
+.signal.on { border-radius: 44px; background: var(--lime); color: #221357 }
+.track { margin-block: auto; width: 70%; border-radius: 50px; background: var(--primary); padding: 6px; display: flex }
+.track img { width: 74px; position: relative; left: 0; transition: left .8s linear(0, .22, .62, .92, 1.08, 1.12, 1.08, 1.02, .985, .98, .99, 1) }
+.track.end img { left: calc(100% - 74px) }
+.dots { display: grid; grid-template-columns: repeat(7, auto); gap: min(12px, 3cqi); margin-block: auto }
+.dots i { width: min(32px, 8cqi); aspect-ratio: 1; border-radius: 50%; background: var(--primary) }
+.dots:not(.uniform) i:nth-child(12) { background: var(--lime); border-radius: 4px; rotate: 20deg }
+.stage > .filled { margin-bottom: 24px }
+.text-sample { line-height: 1.1; letter-spacing: -.04em; text-align: center; text-wrap: balance; padding: 0 16px }
+.switches { display: flex; gap: 8px; margin-block: 24px }
+.switches button { min-width: 62px; padding: 12px; background: var(--card); color: var(--ink); border-radius: 16px; font-weight: 600 }
+.switches button[aria-pressed=true], .switches button:hover { background: var(--primary); color: var(--on-primary) }
+.alignment, .receipt, .resize > div { padding: 16px; background: var(--card); color: var(--ink); border-radius: 18px }
+#content .alignment { width: 90%; margin: 0 }
+.lights { padding-top: 80px }
+.lights button { position: relative }
+.lights button::before {
+  content: "";
+  position: absolute;
+  top: -76px;
+  inset-inline: 4px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--outline);
+}
+.lights [aria-pressed=true]::before { background: var(--lime) }
+.receipt summary { cursor: pointer; padding-block: 10px; color: var(--primary) }
+.target { border-radius: 50%; aspect-ratio: 1; background: var(--primary); box-shadow: inset 0 0 0 8px var(--lime); border: 3px solid var(--primary) }
+.sample:has(.resize) { width: min(440px, 92%) }
+.resize { container-type: inline-size }
+.resize > div { display: flex; align-items: center; gap: 12px; justify-content: center; font-weight: 700 }
+.resize img { width: 44px }
+@container (width < 200px) {
+  .resize > div { flex-direction: column }
+}
+
+@container (width < 306px) {
+  .ring span { left: 86%; top: -20px }
+  .ring span::before { width: 24px; rotate: -18deg }
+}

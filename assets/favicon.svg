@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #f4f2eb; }
+      rect { fill: #f4c774; }
+    }
+  </style>
+  <g transform="skewX(-11)">
+    <path fill="#222628" d="M1.5 2H9v1.7H6.1V14H4.4V3.7H1.5ZM11 2h1.7v10.3h4.9V14H11Z"/>
+    <rect x="7.5" y="11" width="2" height="3" rx=".25" fill="#86530c"/>
+  </g>
+</svg>
