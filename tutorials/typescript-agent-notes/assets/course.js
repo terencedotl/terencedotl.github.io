@@ -5,6 +5,7 @@
   const units = new Map(config.units.map((unit) => [unit.id, unit]));
   const learning = config.units.filter((unit) => unit.learning);
   const storageKey = 'html-course:' + config.id + ':v1';
+  const reloadKey = storageKey + ':reload';
   const $ = (selector, context = document) => context.querySelector(selector);
   const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
   const pages = $$('[data-page]');
@@ -12,19 +13,28 @@
   const quizzes = $$('form[data-quiz]');
   const quizIds = new Set(quizzes.map((quiz) => quiz.dataset.quizId));
   const modes = config.languages.length > 1 ? [...config.languages, 'parallel'] : config.languages;
+  const validPlace = (value) => typeof value?.anchor === 'string' && Number.isFinite(value.offset) ? value : null;
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { /* Storage is optional. */ }
+  let reloadPlace = null;
+  try { reloadPlace = validPlace(JSON.parse(sessionStorage.getItem(reloadKey) || 'null')); } catch { /* Storage is optional. */ }
   const state = {
     language: modes.includes(saved.language) ? saved.language : config.defaultLanguage,
     theme: ['system', 'light', 'dark'].includes(saved.theme) ? saved.theme : 'system',
     last: learning.some((unit) => unit.id === saved.last) ? saved.last : null,
-    place: typeof saved.place?.anchor === 'string' && Number.isFinite(saved.place.offset) ? saved.place : null,
+    place: validPlace(saved.place),
     completed: Array.isArray(saved.completed) ? [...new Set(saved.completed.filter((id) => learning.some((unit) => unit.id === id)))] : [],
     scores: Object.fromEntries(Object.entries(saved.scores ?? {}).filter(([id, entry]) => quizIds.has(id) &&
       Number.isInteger(entry?.correct) && Number.isInteger(entry?.total) && entry.total > 0 && entry.correct >= 0 && entry.correct <= entry.total)),
   };
   let activePage = null;
   const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Keep the current in-memory session usable. */ } };
+  const saveReloadPlace = () => {
+    try {
+      if (reloadPlace) sessionStorage.setItem(reloadKey, JSON.stringify(reloadPlace));
+      else sessionStorage.removeItem(reloadKey);
+    } catch { /* Keep the current in-memory session usable. */ }
+  };
   const locale = () => state.language === 'parallel' ? config.defaultLanguage : state.language;
   const word = (key) => config.words[locale()][key];
   const title = (value) => value?.[locale()] ?? value?.[config.defaultLanguage] ?? Object.values(value ?? {})[0] ?? '';
@@ -450,8 +460,8 @@
     }
   }
 
-  function placeTarget(id) {
-    const anchor = state.place?.anchor;
+  function placeTarget(id, candidate = state.place) {
+    const anchor = candidate?.anchor;
     const element = anchor && document.getElementById(anchor);
     if (!element || element.closest('[data-page]') !== pageById.get(id)) return null;
     if (element.closest('details, [data-search="exclude"], [data-explanation]')) return null;
@@ -471,19 +481,34 @@
   const readingLine = () => appbar.offsetHeight + 22;
   let saving;
   function rememberPosition(target) {
-    if (activePage?.dataset.page !== state.last) return;
+    if (!activePage || activePage.id === 'overview') return;
     if (targetFromHash().closest('[data-page]') !== activePage) return;
     const position = target && target.getBoundingClientRect().top;
     const usePage = !target || position > readingLine() + 4 || scrollY <= 1;
-    state.place = {
+    const currentPlace = {
       anchor: usePage ? activePage.id : target.id,
       offset: Math.round(usePage ? scrollY : readingLine() - position),
       hash: location.hash,
     };
+    reloadPlace = currentPlace;
+    const updateLearningPlace = activePage.dataset.page === state.last;
+    if (updateLearningPlace) state.place = currentPlace;
     clearTimeout(saving);
-    saving = setTimeout(save, 180);
+    saving = setTimeout(() => {
+      saveReloadPlace();
+      if (updateLearningPlace) save();
+    }, 180);
   }
-  window.addEventListener('pagehide', save);
+  function persistOnHide() {
+    if (!routing && activePage && activePage.id !== 'overview') {
+      scrolling = false;
+      updateToc();
+    }
+    clearTimeout(saving);
+    saveReloadPlace();
+    save();
+  }
+  window.addEventListener('pagehide', persistOnHide);
 
   function scrollToPosition(target, offset = 0) {
     const page = target.matches('[data-page]');
@@ -538,18 +563,29 @@
   window.addEventListener('resize', onScroll);
 
   let navigationId = 0;
-  function route({ focus = false, scroll = true, resume = false } = {}) {
+  function route({ focus = false, scroll = true, resume = false, reload = false, defer = false } = {}) {
     const target = targetFromHash();
     const page = target.closest('[data-page]') ?? $('#overview');
     const changed = activePage !== page;
     const id = page.dataset.page;
     const unit = units.get(id);
-    const place = resume && id === state.last && placeTarget(id);
-    const offset = place ? state.place.offset : 0;
+    let savedPlace = null;
+    if (reload) {
+      if (reloadPlace?.hash === location.hash && placeTarget(id, reloadPlace)) savedPlace = reloadPlace;
+      else if (id === state.last && state.place?.hash === location.hash && placeTarget(id, state.place)) savedPlace = state.place;
+    } else if (resume && id === state.last && placeTarget(id, state.place)) {
+      savedPlace = state.place;
+    }
+    const place = savedPlace ? placeTarget(id, savedPlace) : null;
+    const offset = place ? savedPlace.offset : 0;
     const navigation = ++navigationId;
     routing = true;
     activePage = page;
     for (const candidate of pages) candidate.hidden = candidate !== page;
+    if (!place) {
+      reloadPlace = null;
+      saveReloadPlace();
+    }
     if (unit?.learning && changed) {
       if (state.last !== id) state.place = null;
       state.last = id;
@@ -573,7 +609,7 @@
     const destination = place || protectedBlock?.closest('details, [data-question]') || target;
     reveal(destination);
     updateLanguage();
-    requestAnimationFrame(() => {
+    const finish = () => {
       if (navigation !== navigationId) return;
       if (changed) revealLesson();
       if (scroll) scrollToPosition(destination, offset);
@@ -583,7 +619,9 @@
       }
       routing = false;
       updateToc(true);
-    });
+    };
+    if (defer) requestAnimationFrame(finish);
+    else finish();
   }
 
   window.addEventListener('hashchange', () => route({ focus: true }));
@@ -720,5 +758,5 @@
   });
   updateLanguage();
   const reloading = performance.getEntriesByType('navigation')[0]?.type === 'reload';
-  route({ scroll: Boolean(location.hash), resume: reloading && state.place?.hash === location.hash });
+  route({ scroll: Boolean(location.hash), reload: reloading, defer: true });
 })();

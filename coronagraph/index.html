@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="Coronagraph is a menu bar monitor for Apple silicon Macs. Keep live system readings and AI usage limits close, then trace network traffic by app and destination through local history.">
+  <title>Coronagraph — Terence.L</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="../assets/coronagraph-statistics.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="coronagraph.css">
+</head>
+<body id="coronagraph">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header inset">
+    <a class="logo" href="../index.html" aria-label="Terence.L home"><img src="../assets/mark.svg" width="52" height="40" alt=""></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-plugins" href="../index.html#plugins">Plugins</a>
+      <a class="nav-skills" href="../index.html#skills">Skills</a>
+      <a class="nav-app" aria-label="Coronagraph" href="index.html" aria-current="page"><span class="nav-full">Coronagraph</span><span class="nav-short">App</span></a>
+      <a href="../tutorials/index.html">Tutorials</a>
+      <a class="cut" href="https://github.com/terencedotl">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="cg-hero inset" aria-labelledby="cg-title">
+      <div class="cg-intro">
+        <h1 id="cg-title">Coronagraph</h1>
+        <p class="cg-deck">A menu bar monitor for Apple silicon Macs. Keep live system readings and AI usage limits close, then trace network traffic by app and destination through local history.</p>
+        <div class="cg-actions">
+          <a class="cut" href="#views">See it at work <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <dl class="cg-facts">
+          <div><dt>System</dt><dd>Apple silicon · macOS 26 or later</dd></div>
+          <div><dt>License</dt><dd>GNU GPL v3.0</dd></div>
+          <div><dt>Interface</dt><dd>5 languages</dd></div>
+        </dl>
+      </div>
+      <figure class="cg-shot cg-hero-shot">
+        <img src="../assets/coronagraph-statistics.webp" width="1920" height="1344" alt="Coronagraph main window in English showing the Traffic statistics page: interface download and upload totals, an estimated app traffic chart and a ranked list of apps." fetchpriority="high">
+        <figcaption><span>Statistics</span><span>Traffic by app</span></figcaption>
+      </figure>
+    </section>
+    <section id="views" class="cg-views inset" aria-labelledby="views-title">
+      <div class="cg-views-copy">
+        <h2 id="views-title">Live now, or the story so far</h2>
+        <p>The main window switches between Live and Statistics without changing tools. Live stays in the present, with app rankings and memory process controls; Statistics charts the same metrics over time. A compact Live Details window keeps CPU, memory, GPU, battery or traffic nearby.</p>
+        <ul class="cg-specs">
+          <li><strong>Live</strong><span>CPU, memory, GPU, battery and network readings, with app rankings that refresh in place.</span></li>
+          <li><strong>Statistics</strong><span>Trends and totals for the last 30 minutes, 24 hours, today, yesterday, this month or a custom range.</span></li>
+        </ul>
+      </div>
+      <figure class="cg-shot cg-live-shot">
+        <img src="../assets/coronagraph-live.webp" width="976" height="1000" alt="Coronagraph Live Details window in English on the Memory tab, showing memory use, memory pressure, swap, a memory usage chart and a Live Apps list." loading="lazy">
+        <figcaption><span>Live details</span><span>Memory</span></figcaption>
+      </figure>
+    </section>
+    <section id="features" class="cg-features inset" aria-labelledby="features-title">
+      <h2 id="features-title">What it measures</h2>
+      <div class="cg-feature-grid">
+        <article>
+          <h3>Traffic by app and destination</h3>
+          <p>Read physical interface totals separately from estimated app traffic. Expand an app to inspect destinations and ports; optional Mihomo records add proxy attribution and reported domains.</p>
+        </article>
+        <article>
+          <h3>Minute-level history on your Mac</h3>
+          <p>Keep local records and move from the last 30 minutes to a custom range. Missing minutes and partial samples are marked in the chart and totals.</p>
+        </article>
+        <article>
+          <h3>AI usage and quota windows</h3>
+          <p>Follow subscription windows and reset times where a provider reports them, alongside local token and cost records for Codex, Claude Code, Antigravity, Pi and OpenCode Go.</p>
+        </article>
+        <article>
+          <h3>Menu bar, live details and automation</h3>
+          <p>Keep live rates and allowances in the menu bar, open compact details when you need them, and query the same recorder from scripts with the CLI and local HTTP API.</p>
+        </article>
+      </div>
+    </section>
+    <section class="cg-close inset" aria-labelledby="license-title">
+      <div>
+        <h2 id="license-title">Licensed under GPL-3.0</h2>
+        <p>Coronagraph is written in Swift and SwiftUI for Apple silicon Macs running macOS 26 or later. Its source is licensed under the GNU General Public License v3.0.</p>
+      </div>
+      <a class="cut" href="https://github.com/terencedotl">Terence.L on GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </section>
+  </main>
+  <footer class="inset">
+    <a href="../index.html">Terence.L home</a>
+    <a href="https://github.com/terencedotl">GitHub</a>
+  </footer>
+</body>
+</html>
