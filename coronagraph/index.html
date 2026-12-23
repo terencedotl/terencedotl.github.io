@@ -10,15 +10,23 @@
   <link rel="preload" href="../assets/coronagraph-statistics.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="coronagraph.css">
+  <script src="../assets/nav.js" defer></script>
 </head>
 <body id="coronagraph">
   <a class="skip" href="#main">Skip to content</a>
   <header class="header inset">
     <a class="logo" href="../index.html" aria-label="Terence.L home"><img src="../assets/mark.svg" width="52" height="40" alt=""></a>
     <nav aria-label="Main navigation">
-      <a class="nav-plugins" href="../index.html#plugins">Plugins</a>
+      <div class="nav-products">
+        <a href="../index.html#products">Products</a>
+        <div class="product-menu" role="group" aria-label="Products">
+          <a href="index.html"><span class="menu-name">Coronagraph</span><span class="menu-note">Menu bar system monitor</span></a>
+          <a href="../index.html#pi-session-trimmer"><span class="menu-name">pi-session-trimmer</span><span class="menu-note">Image recall for Pi</span></a>
+          <a href="../index.html#pi-freehand"><span class="menu-name">pi-freehand</span><span class="menu-note">Token use for Pi</span></a>
+          <a href="../index.html#session-namer"><span class="menu-name">session-namer</span><span class="menu-note">Titles for coding agents</span></a>
+        </div>
+      </div>
       <a class="nav-skills" href="../index.html#skills">Skills</a>
-      <a class="nav-app" aria-label="Coronagraph" href="index.html" aria-current="page"><span class="nav-full">Coronagraph</span><span class="nav-short">App</span></a>
       <a href="../tutorials/index.html">Tutorials</a>
       <a class="cut" href="https://github.com/terencedotl">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </nav>
@@ -80,9 +88,9 @@
     <section class="cg-close inset" aria-labelledby="license-title">
       <div>
         <h2 id="license-title">Licensed under GPL-3.0</h2>
-        <p>Coronagraph is written in Swift and SwiftUI for Apple silicon Macs running macOS 26 or later. Its source is licensed under the GNU General Public License v3.0.</p>
+        <p>Coronagraph is written in Swift and SwiftUI for Apple silicon Macs running macOS 26 or later. Its source is licensed under the GNU General Public License v3.0. <a href="https://github.com/terencedotl/coronagraph/releases/latest">Download the latest release</a>.</p>
       </div>
-      <a class="cut" href="https://github.com/terencedotl">Terence.L on GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <a class="cut" href="https://github.com/terencedotl/coronagraph">Coronagraph on GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </section>
   </main>
   <footer class="inset">

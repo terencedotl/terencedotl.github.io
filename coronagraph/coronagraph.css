@@ -160,6 +160,12 @@
   line-height: 1.46;
   text-wrap: pretty;
 }
+.cg-close p a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.cg-close p a:hover { color: var(--ink); }
 .cg-close .cut { max-width: 100%; color: var(--paper); background: var(--ink); gap: 2rem; }
 .cg-close .cut:hover { color: var(--sun); }
 
