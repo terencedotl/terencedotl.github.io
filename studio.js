@@ -8,7 +8,6 @@ const orbitLength = orbit.getTotalLength();
 const sun = document.querySelector('#sun');
 const moon = document.querySelector('#moon');
 const stars = document.querySelector('#stars');
-const clocks = document.querySelectorAll('figcaption time');
 const demos = document.querySelectorAll('button[aria-controls]');
 const trim = document.querySelector('#trim');
 const imageStatus = document.querySelector('#image-status');
@@ -78,7 +77,6 @@ function render() {
   const label = [Math.floor(value / 60) % 24, value % 60].map(n => String(n).padStart(2, '0')).join(':');
   if (hour.textContent !== label) {
     hour.textContent = label;
-    for (const clock of clocks) clock.textContent = label;
     time.setAttribute('aria-valuetext', label);
     icon.setAttribute('href', daylight >= .5 ? '#day' : '#night');
   }
@@ -183,7 +181,7 @@ async function start() {
   renderHouse = createHouse();
   render();
   document.querySelectorAll('.studio, figure.scene img').forEach(image => { image.hidden = true; });
-  document.querySelectorAll('.section-drawing canvas, figure.scene canvas, figure.scene figcaption, .daylight').forEach(element => { element.hidden = false; });
+  document.querySelectorAll('.section-drawing canvas, figure.scene canvas, .daylight').forEach(element => { element.hidden = false; });
   drawing.classList.add('interactive');
   setPlaying(!reduced.matches && !location.hash && minutes === Number(time.defaultValue));
 }

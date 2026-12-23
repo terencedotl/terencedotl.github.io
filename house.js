@@ -114,8 +114,10 @@ function createHouse() {
   const canvas = document.querySelector('#house');
   const scene = canvas.getContext('2d');
   const desk = document.querySelector('#desk').getContext('2d');
+  const library = document.querySelector('#library').getContext('2d');
   // Replace the translucent paper grain on each frame.
   desk.globalCompositeOperation = 'copy';
+  library.globalCompositeOperation = 'copy';
   const light = layer(canvas.width, canvas.height);
 
   const home = layer(canvas.width, canvas.height);
@@ -148,6 +150,7 @@ function createHouse() {
     drawResident(scene, pose, opacity, pose === sleeping);
     if (dark) ambientLight(hour, dark, moon);
     desk.drawImage(canvas, 235 - workSeat.x, desk.canvas.height - 1 - workSeat.floor);
+    library.drawImage(canvas, -398, -395);
   }
 
   function pool(x, y, radius, power) {
