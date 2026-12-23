@@ -55,9 +55,9 @@
 
 .cg-views {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 23.5rem);
+  grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5.5rem);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
   padding-block: clamp(2.7rem, 4.6vw, 4.3rem);
   border-bottom: 1px solid var(--rule);
 }
@@ -94,7 +94,7 @@
   width: fit-content;
 }
 .cg-specs span { color: var(--stone); font-size: 1.05rem; line-height: 1.42; text-wrap: pretty; }
-.cg-live-shot { justify-self: end; width: 100%; max-width: 23.5rem; }
+.cg-live-shot { justify-self: start; width: 100%; max-width: 23.5rem; }
 
 .cg-features {
   padding-block: clamp(2.7rem, 4.6vw, 4.3rem);
