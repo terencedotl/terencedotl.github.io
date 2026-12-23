@@ -114,16 +114,6 @@
 }
 .cg-zoom:hover { text-decoration: underline; text-underline-offset: .26em; }
 .cg-zoom .icon { width: 1rem; height: 1rem; }
-.cg-totals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem clamp(1rem, 3vw, 3rem);
-  margin-top: 1.6rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-}
-.cg-totals dt { font: var(--caption); color: var(--stone); text-transform: uppercase; }
-.cg-totals dd { font: 500 clamp(1.7rem, 2.5vw, 2.8rem)/1.2 var(--display); font-variant-numeric: tabular-nums; }
 .cg-close pre {
   min-width: 0;
   margin: 0;
