@@ -10,15 +10,23 @@
   <link rel="stylesheet" href="../styles.css">
   <script src="../house.js" defer></script>
   <script src="desk.js" defer></script>
+  <script src="../assets/nav.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header inset">
     <a class="logo" href="../index.html" aria-label="Terence.L home"><img src="../assets/mark.svg" width="52" height="40" alt=""></a>
     <nav aria-label="Main navigation">
-      <a class="nav-plugins" href="../index.html#plugins">Plugins</a>
+      <div class="nav-products">
+        <a href="../index.html#products">Products</a>
+        <div class="product-menu" role="group" aria-label="Products">
+          <a href="../coronagraph/index.html"><span class="menu-name">Coronagraph</span><span class="menu-note">Menu bar system monitor</span></a>
+          <a href="../index.html#pi-session-trimmer"><span class="menu-name">pi-session-trimmer</span><span class="menu-note">Image recall for Pi</span></a>
+          <a href="../index.html#pi-freehand"><span class="menu-name">pi-freehand</span><span class="menu-note">Token use for Pi</span></a>
+          <a href="../index.html#session-namer"><span class="menu-name">session-namer</span><span class="menu-note">Titles for coding agents</span></a>
+        </div>
+      </div>
       <a class="nav-skills" href="../index.html#skills">Skills</a>
-      <a class="nav-app" aria-label="Coronagraph" href="../coronagraph/index.html"><span class="nav-full">Coronagraph</span><span class="nav-short">App</span></a>
       <a href="index.html" aria-current="page">Tutorials</a>
       <a class="cut" href="https://github.com/terencedotl">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </nav>

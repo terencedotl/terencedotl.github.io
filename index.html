@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2eb">
-  <meta name="description" content="Terence.L builds tools for coding agents. Explore pi-session-trimmer and pi-freehand with interactive examples of image recall and token usage.">
+  <meta name="description" content="Terence.L builds tools for coding agents and macOS. Explore Coronagraph, session-namer, pi-session-trimmer and pi-freehand.">
   <title>Terence.L — Tools for coding agents</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/studio.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script src="house.js" defer></script>
   <script src="studio.js" defer></script>
+  <script src="assets/nav.js" defer></script>
 </head>
 <body id="index">
   <a class="skip" href="#main">Skip to content</a>
@@ -29,9 +30,16 @@
   <header class="header inset">
     <a class="logo" href="#index" aria-label="Terence.L home"><img src="assets/mark.svg" width="52" height="40" alt=""></a>
     <nav aria-label="Main navigation">
-      <a class="nav-plugins" href="#plugins">Plugins</a>
+      <div class="nav-products">
+        <a href="#products">Products</a>
+        <div class="product-menu" role="group" aria-label="Products">
+          <a href="coronagraph/index.html"><span class="menu-name">Coronagraph</span><span class="menu-note">Menu bar system monitor</span></a>
+          <a href="#pi-session-trimmer"><span class="menu-name">pi-session-trimmer</span><span class="menu-note">Image recall for Pi</span></a>
+          <a href="#pi-freehand"><span class="menu-name">pi-freehand</span><span class="menu-note">Token use for Pi</span></a>
+          <a href="#session-namer"><span class="menu-name">session-namer</span><span class="menu-note">Titles for coding agents</span></a>
+        </div>
+      </div>
       <a class="nav-skills" href="#skills">Skills</a>
-      <a class="nav-app" aria-label="Coronagraph" href="coronagraph/index.html"><span class="nav-full">Coronagraph</span><span class="nav-short">App</span></a>
       <a href="tutorials/index.html">Tutorials</a>
       <a class="cut" href="https://github.com/terencedotl">GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
@@ -40,8 +48,8 @@
     <section class="hero" id="about" aria-labelledby="name">
       <div class="intro">
         <h1 id="name">Terence<span>.</span>L</h1>
-        <p>I build tools for coding agents. My plugins help Pi recall images and show you how each task uses tokens.</p>
-        <a class="cut" href="#plugins">Explore plugins <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p>I build tools for coding agents and macOS. My plugins recall images, name sessions and show token use; Coronagraph monitors the system.</p>
+        <a class="cut" href="#products">Explore products <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="section-drawing" role="img" aria-label="An open concrete studio with floor-to-ceiling garden windows behind a sunken lounge. A narrow skylight in the flat concrete roof lights the worktable between the kitchen and the raised bed.">
         <img class="studio" src="assets/studio.webp" alt="" width="1774" height="887" fetchpriority="high">
@@ -77,24 +85,69 @@
         </div>
       </div>
     </section>
-    <section id="plugins" class="inset" aria-labelledby="plugins-title">
-      <h2 id="plugins-title">Pi plugins</h2>
+    <section id="products" class="inset" aria-labelledby="products-title">
+      <h2 id="products-title">Products</h2>
+      <a class="product-feature" id="coronagraph" href="coronagraph/index.html" aria-labelledby="coronagraph-title" aria-describedby="coronagraph-deck">
+        <div class="feature-copy">
+          <h3 id="coronagraph-title">Coronagraph</h3>
+          <p id="coronagraph-deck">A menu bar monitor for Apple silicon Macs. Keep live system readings and AI usage limits close, then trace network traffic by app and destination through local history.</p>
+          <span class="cut">Explore Coronagraph <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </div>
+        <figure class="feature-shot">
+          <img src="assets/coronagraph-statistics.webp" width="1920" height="1344" alt="Coronagraph Statistics window showing interface totals, traffic by app over time and a ranked list of apps." loading="lazy">
+          <figcaption><span>Statistics</span><span>Traffic by app</span></figcaption>
+        </figure>
+      </a>
       <div class="projects">
-        <article id="pi-session-trimmer" aria-labelledby="trimmer-title">
-          <figure>
-            <img src="assets/desk.webp" alt="The studio desk in the morning light" width="480" height="352">
-            <canvas id="desk" width="480" height="352" aria-label="The desk under the skylight" role="img" hidden></canvas>
-            <figcaption hidden><time>09:00</time></figcaption>
-          </figure>
-          <div>
-            <h3 id="trimmer-title">pi-session-trimmer</h3>
-            <p>Replace repeated images in a request with references. Pi can recall the originals from the session when it needs them.</p>
-            <div class="actions">
-              <button aria-expanded="false" aria-controls="trimmer" hidden>Try trimming <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-              <a href="https://github.com/terencedotl/pi-session-trimmer" aria-label="GitHub repository for pi-session-trimmer">GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="plugin-grid">
+          <article id="pi-session-trimmer" aria-labelledby="trimmer-title">
+            <figure class="scene">
+              <img src="assets/desk.webp" alt="The studio desk in the morning light" width="480" height="352">
+              <canvas id="desk" width="480" height="352" aria-label="The desk under the skylight" role="img" hidden></canvas>
+              <figcaption hidden><time>09:00</time></figcaption>
+            </figure>
+            <div>
+              <h3 id="trimmer-title">pi-session-trimmer</h3>
+              <p>Replace repeated images in a request with references. Pi can recall the originals from the session when it needs them.</p>
+              <div class="actions">
+                <button aria-expanded="false" aria-controls="trimmer" hidden>Try trimming <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+                <a href="https://github.com/terencedotl/pi-session-trimmer" aria-label="GitHub repository for pi-session-trimmer">GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+          <article id="pi-freehand" aria-labelledby="freehand-title">
+            <figure class="scene">
+              <img src="assets/lounge.webp" alt="A low sofa beside a garden window overlooking a maple tree" width="480" height="358">
+              <canvas id="library" width="480" height="358" aria-label="The sunken lounge by the garden windows" role="img" hidden></canvas>
+              <figcaption hidden><time>09:00</time></figcaption>
+            </figure>
+            <div>
+              <h3 id="freehand-title">pi-freehand</h3>
+              <p>Shorten Pi’s built-in documentation guide and see token usage, elapsed time and estimated context use in your terminal.</p>
+              <div class="actions">
+                <button aria-expanded="false" aria-controls="freehand" hidden>Try the meter <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+                <span>Local preview</span>
+              </div>
+            </div>
+          </article>
+          <article id="session-namer" aria-labelledby="namer-title">
+            <figure class="title-plate">
+              <div class="title-samples">
+                <div><span>Pi</span><strong>Dev | Image recall</strong></div>
+                <div><span>Codex</span><strong>Docs | Release notes</strong></div>
+                <div><span>Claude Code</span><strong>Tests | Release checks</strong></div>
+              </div>
+              <figcaption>Sample titles</figcaption>
+            </figure>
+            <div>
+              <h3 id="namer-title">session-namer</h3>
+              <p>Name Pi, Codex and Claude Code sessions automatically, with custom title templates and naming checkpoints.</p>
+              <div class="actions">
+                <a href="https://github.com/terencedotl/session-namer" aria-label="GitHub repository for session-namer">GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
         <div id="trimmer" class="demo" role="region" aria-labelledby="trimmer-heading" hidden>
           <div>
             <h4 id="trimmer-heading">Image recall</h4>
@@ -111,21 +164,6 @@
             <div><span>Reference</span><img src="assets/desk.webp" alt=""></div>
           </div>
         </div>
-        <article id="pi-freehand" aria-labelledby="freehand-title">
-          <figure>
-            <img src="assets/lounge.webp" alt="A low sofa beside a garden window overlooking a maple tree" width="480" height="358">
-            <canvas id="library" width="480" height="358" aria-label="The sunken lounge by the garden windows" role="img" hidden></canvas>
-            <figcaption hidden><time>09:00</time></figcaption>
-          </figure>
-          <div>
-            <h3 id="freehand-title">pi-freehand</h3>
-            <p>Shorten Pi’s built-in documentation guide and see token usage, elapsed time and estimated context use in your terminal.</p>
-            <div class="actions">
-              <button aria-expanded="false" aria-controls="freehand" hidden>Try the meter <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-              <span>Local preview</span>
-            </div>
-          </div>
-        </article>
         <div id="freehand" class="demo" role="region" aria-labelledby="meter-heading" hidden>
           <div>
             <h4 id="meter-heading">Sample run</h4>

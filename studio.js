@@ -198,8 +198,8 @@ async function start() {
   }
   renderHouse = createHouse();
   render();
-  document.querySelectorAll('.studio, figure img').forEach(image => { image.hidden = true; });
-  document.querySelectorAll('canvas, figcaption, .daylight').forEach(element => { element.hidden = false; });
+  document.querySelectorAll('.studio, figure.scene img').forEach(image => { image.hidden = true; });
+  document.querySelectorAll('.section-drawing canvas, figure.scene canvas, figure.scene figcaption, .daylight').forEach(element => { element.hidden = false; });
   drawing.classList.add('interactive');
   setPlaying(!reduced.matches && !location.hash && minutes === Number(time.defaultValue));
 }
