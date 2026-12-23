@@ -289,6 +289,16 @@ h2 { font-size: clamp(1.65rem, 2.1vw, 2.3rem); letter-spacing: .1em; }
   line-height: 1.5;
   text-wrap: pretty;
 }
+.feature-copy h3 a {
+  display: inline;
+  min-height: 0;
+  color: inherit;
+}
+.feature-copy h3 a:hover, .feature-copy h3 a:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: .12em;
+}
 .product-feature .cut {
   display: inline-flex;
   align-items: center;
@@ -298,8 +308,7 @@ h2 { font-size: clamp(1.65rem, 2.1vw, 2.3rem); letter-spacing: .1em; }
   color: var(--ink);
   background: var(--sun);
 }
-.product-feature:hover .cut, .product-feature:focus-visible .cut { background: #f2c66c; }
-.product-feature:hover h3, .product-feature:focus-visible h3 { text-decoration: underline; text-underline-offset: .12em; }
+.product-feature .cut:hover, .product-feature .cut:focus-visible { background: #f2c66c; color: var(--ink); }
 .product-feature figure { height: auto; min-height: 0; }
 .product-feature figure img { position: static; inset: auto; width: 100%; height: auto; object-fit: initial; }
 .projects { container-type: inline-size; margin-top: 2rem; }
