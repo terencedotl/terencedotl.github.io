@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2eb">
-  <meta name="description" content="Coronagraph is a menu bar monitor for Apple silicon Macs. Keep live system readings and AI usage limits close, then trace network traffic by app and destination through local history.">
+  <meta name="description" content="Explore AI usage by session, compare costs over a date range and trace Mac traffic by app and destination in Coronagraph.">
   <title>Coronagraph — Terence.L</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="../assets/coronagraph-ai-usage.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="../styles.css?v=20261223b">
-  <link rel="stylesheet" href="coronagraph.css?v=20261223b">
+  <link rel="stylesheet" href="coronagraph.css?v=20261223c">
   <script src="../assets/nav.js?v=20261223b" defer></script>
+  <script src="views.js?v=20261223c" defer></script>
 </head>
 <body id="coronagraph">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,9 +35,9 @@
     <section class="cg-hero inset" aria-labelledby="cg-title">
       <div class="cg-intro">
         <h1 id="cg-title">Coronagraph</h1>
-        <p class="cg-deck">A menu bar monitor for Apple silicon Macs. Keep live system readings and AI usage limits close, then trace network traffic by app and destination through local history.</p>
+        <p class="cg-deck">See what each coding session costs, when your AI limits reset and which apps moved the most data. All from the menu bar on your Mac.</p>
         <div class="cg-actions">
-          <a class="cut" href="#views">See it at work <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="cut" href="#views">Explore sessions <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
         <dl class="cg-facts">
           <div><dt>System</dt><dd>Apple silicon · macOS 26 or later</dd></div>
@@ -45,49 +46,104 @@
         </dl>
       </div>
       <figure class="cg-shot cg-hero-shot">
-        <img src="../assets/coronagraph-ai-usage.webp" width="1920" height="1344" alt="Coronagraph main window in English showing the AI Usage page: today and 30-day costs, token and request totals, quota balances and weekly limits." fetchpriority="high">
+        <img src="../assets/coronagraph-ai-usage.webp" width="1920" height="1344" alt="Coronagraph main window in English showing the AI Usage page with sample data for today and 30-day costs, token and request totals, quota balances and weekly limits." fetchpriority="high">
       </figure>
     </section>
     <section id="views" class="cg-views inset" aria-labelledby="views-title">
       <div class="cg-views-copy">
-        <h2 id="views-title">Live now, or the story so far</h2>
-        <p>The main window switches between Live and Statistics without changing tools. Live stays in the present, with app rankings and memory process controls; Statistics charts the same metrics over time. A compact Live Details window keeps CPU, memory, GPU, battery, traffic or AI allowances nearby.</p>
-        <ul class="cg-specs">
-          <li><strong>Live</strong><span>CPU, memory, GPU, battery and network readings, with app rankings that refresh in place.</span></li>
-          <li><strong>Statistics</strong><span>Trends and totals for the last 30 minutes, 24 hours, today, yesterday, this month or a custom range.</span></li>
-        </ul>
+        <h2 id="views-title">Follow the cost of a session</h2>
+        <p>In the Portfolio project, five requests in a single Codex session used 6.2M tokens at an estimated cost of $20.86. Expand the row to see how many tokens came from cache.</p>
+        <p>Regroup the same sample data to see which project, model or agent accounts for the spend.</p>
+        <div class="cg-picker" role="group" aria-label="Group AI usage by">
+          <a href="../assets/coronagraph-session.webp" data-alt="Portfolio session 206 in Codex, with 6.2M tokens across 5 requests and an estimated cost of $20.86." aria-current="true">Session</a>
+          <a href="../assets/coronagraph-agent.webp" data-alt="OpenAI usage grouped by agent, with separate rows for Codex and Pi subscription and API usage.">Agent</a>
+          <a href="../assets/coronagraph-model.webp" data-alt="Estimated cost, tokens and requests for each model, with input, cache and output counts expanded.">Model</a>
+          <a href="../assets/coronagraph-project.webp" data-alt="Studio leads six example projects with 11.7M tokens and $39.56 in estimated cost.">Project</a>
+          <a href="../assets/coronagraph-tier.webp" data-alt="Standard and Fast usage compared by token count, requests and estimated cost.">Service tier</a>
+        </div>
+        <a class="cg-zoom" href="../assets/coronagraph-session.webp" target="_blank" rel="noopener" aria-label="Open AI usage breakdown screenshot in a new tab">Full size <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <figure class="cg-shot cg-live-shot">
-        <img src="../assets/coronagraph-ai-live.webp" width="976" height="1000" alt="Coronagraph Live Details window in English on the AI tab, showing Codex and Antigravity five-hour and weekly remaining allowances with reset times." loading="lazy">
+      <figure class="cg-shot" aria-live="polite">
+        <img src="../assets/coronagraph-session.webp" width="2048" height="1380" alt="Portfolio session 206 in Codex, with 6.2M tokens across 5 requests and an estimated cost of $20.86." loading="lazy">
       </figure>
     </section>
-    <section id="features" class="cg-features inset" aria-labelledby="features-title">
-      <h2 id="features-title">What it measures</h2>
-      <div class="cg-feature-grid">
-        <article>
-          <h3>Traffic by app and destination</h3>
-          <p>Read physical interface totals separately from estimated app traffic. Expand an app to inspect destinations and ports; optional Mihomo records add proxy attribution and reported domains.</p>
-        </article>
-        <article>
-          <h3>Minute-level history on your Mac</h3>
-          <p>Keep local records and move from the last 30 minutes to a custom range. Missing minutes and partial samples are marked in the chart and totals.</p>
-        </article>
-        <article>
-          <h3>AI usage and quota windows</h3>
-          <p>Follow subscription windows and reset times where a provider reports them, alongside local token and cost records for Codex, Claude Code, Antigravity, Pi and OpenCode Go.</p>
-        </article>
-        <article>
-          <h3>Menu bar, live details and automation</h3>
-          <p>Keep live rates and allowances in the menu bar, open compact details when you need them, and query the same recorder from scripts with the CLI and local HTTP API.</p>
-        </article>
+    <section class="cg-views cg-range cg-flip" aria-labelledby="range-title">
+      <div class="cg-views-copy">
+        <h2 id="range-title">Select a time range</h2>
+        <p>Pick a day on the cost chart, or select two dates to total everything in between. See how much each model contributed.</p>
+        <div class="cg-picker" role="group" aria-label="Compare sample periods">
+          <a href="../assets/coronagraph-range.webp" data-alt="Six days highlighted on the cost chart. The selection totals $35.74 across 10.2M tokens and 12 requests." aria-current="true" data-totals="$35.74 10.2M 12">Dec 11–16</a>
+          <a href="../assets/coronagraph-day.webp" data-alt="The December 13 point on the cost chart totals $12.49 across 3.6M tokens and two requests." data-totals="$12.49 3.6M 2">Dec 13</a>
+        </div>
+        <dl class="cg-totals" aria-live="polite" aria-atomic="true">
+          <div><dt>Est. cost</dt><dd>$35.74</dd></div>
+          <div><dt>Tokens</dt><dd>10.2M</dd></div>
+          <div><dt>Requests</dt><dd>12</dd></div>
+        </dl>
+        <a class="cg-zoom" href="../assets/coronagraph-range.webp" target="_blank" rel="noopener" aria-label="Open selected date range screenshot in a new tab">Full size <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
+      <figure class="cg-shot" aria-live="polite">
+        <img src="../assets/coronagraph-range.webp" width="2048" height="1380" alt="Six days highlighted on the cost chart. The selection totals $35.74 across 10.2M tokens and 12 requests." loading="lazy">
+      </figure>
+    </section>
+    <section class="cg-views inset" aria-labelledby="traffic-title">
+      <div class="cg-views-copy">
+        <h2 id="traffic-title">Trace a traffic spike</h2>
+        <p>In this example, the Mac downloaded 2.3 GB between 9 and 10:30 AM. Expand Safari to see where its traffic went, or start with a destination to see which apps contacted it.</p>
+        <p>Interface totals are measured separately from app estimates. Connect Mihomo to include domains reported by your proxy.</p>
+        <div class="cg-picker" role="group" aria-label="Group network traffic">
+          <a href="../assets/coronagraph-traffic.webp" data-alt="Downloads and uploads from 9:00 to 10:30, with Safari expanded to show two example endpoints." aria-current="true">By app</a>
+          <a href="../assets/coronagraph-destinations.webp" data-alt="The same 90 minutes grouped by destination. Six apps contacted cdn.example.net on port 443.">By destination</a>
+        </div>
+        <a class="cg-zoom" href="../assets/coronagraph-traffic.webp" target="_blank" rel="noopener" aria-label="Open traffic screenshot in a new tab">Full size <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <figure class="cg-shot" aria-live="polite">
+        <img src="../assets/coronagraph-traffic.webp" width="2048" height="1380" alt="Downloads and uploads from 9:00 to 10:30, with Safari expanded to show two example endpoints." loading="lazy">
+      </figure>
+    </section>
+    <section class="cg-views inset" aria-labelledby="limits-title">
+      <div class="cg-views-copy">
+        <h2 id="limits-title">Know when limits reset</h2>
+        <p>Check five-hour and weekly allowances in Live Details. The pace indicator shows whether your current use could exhaust a quota before it resets.</p>
+        <p>Pin a provider to the menu bar or let Coronagraph show the lowest remaining allowance automatically.</p>
+        <a class="cg-zoom" href="../assets/coronagraph-ai-live.webp" target="_blank" rel="noopener" aria-label="Open Live Details screenshot in a new tab">Full size <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <figure class="cg-shot cg-live-shot">
+        <img src="../assets/coronagraph-ai-live.webp" width="976" height="1000" alt="Live Details with sample Codex and Antigravity allowances, reset times and usage pace." loading="lazy">
+      </figure>
+    </section>
+    <section class="cg-views cg-flip inset" aria-labelledby="system-title">
+      <div class="cg-views-copy">
+        <h2 id="system-title">A closer look at your Mac</h2>
+        <p>Compare CPU, memory, GPU and battery activity over the same 90 minutes. Review local storage or choose what stays in the menu bar.</p>
+        <div class="cg-picker" role="group" aria-label="System history and settings">
+          <a href="../assets/coronagraph-cpu.webp" data-alt="Processor usage over 90 minutes and a ranking of apps by CPU time and energy." aria-current="true">CPU</a>
+          <a href="../assets/coronagraph-memory.webp" data-alt="Memory usage averaging 46 percent with a peak of 57 percent and a per-app breakdown.">Memory</a>
+          <a href="../assets/coronagraph-gpu.webp" data-alt="GPU utilization and each app’s share of observed graphics activity.">GPU</a>
+          <a href="../assets/coronagraph-battery.webp" data-alt="Battery charge over 90 minutes with estimated CPU energy by app.">Battery</a>
+          <a href="../assets/coronagraph-storage.webp" data-alt="Local history size, a sample upgrade backup and cleanup options.">Storage</a>
+          <a href="../assets/coronagraph-display.webp" data-alt="Display preferences for reordering tabs and choosing menu bar metrics.">Display</a>
+          <a href="../assets/coronagraph-ai-settings.webp" data-alt="AI menu bar settings with the automatic provider, quota window and a two-line preview.">AI quotas</a>
+        </div>
+        <a class="cg-zoom" href="../assets/coronagraph-cpu.webp" target="_blank" rel="noopener" aria-label="Open system or settings screenshot in a new tab">Full size <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <figure class="cg-shot" aria-live="polite">
+        <img src="../assets/coronagraph-cpu.webp" width="2048" height="1380" alt="Processor usage over 90 minutes and a ranking of apps by CPU time and energy." loading="lazy">
+      </figure>
+    </section>
+    <section class="cg-close inset" aria-labelledby="automation-title">
+      <div>
+        <h2 id="automation-title">Use the same history in scripts</h2>
+        <p>Query local records from the CLI or through the HTTP API over a Unix socket. This command returns today’s traffic totals as JSON.</p>
+      </div>
+      <pre><code>coronagraph traffic summary --range today</code></pre>
     </section>
     <section class="cg-close inset" aria-labelledby="license-title">
       <div>
         <h2 id="license-title">Licensed under GPL-3.0</h2>
-        <p>Coronagraph is written in Swift and SwiftUI for Apple silicon Macs running macOS 26 or later. Its source is licensed under the GNU General Public License v3.0. <a href="https://github.com/terencedotl/coronagraph/releases/latest">Download the latest release</a>.</p>
+        <p>Coronagraph is written in Swift and SwiftUI for Apple silicon Macs running macOS 26 or later. Screenshots use simulated data.</p>
       </div>
-      <a class="cut" href="https://github.com/terencedotl/coronagraph">Coronagraph on GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <a class="cut" href="https://www.gnu.org/licenses/gpl-3.0.html">Read the license <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </section>
   </main>
   <footer class="inset">
