@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f2eb">
-  <meta name="description" content="Terence.L builds tools for coding agents and macOS. Explore Coronagraph, session-namer, pi-session-trimmer and pi-freehand.">
+  <meta name="description" content="Terence.L builds tools for coding agents and macOS. Explore Coronagraph, session-namer and pi-session-trimmer.">
   <title>Terence.L — Tools for coding agents</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/studio.webp" as="image">
@@ -35,7 +35,6 @@
         <div class="product-menu" role="group" aria-label="Products">
           <a href="coronagraph/index.html"><span class="menu-name">Coronagraph</span><span class="menu-note">Menu bar system monitor</span></a>
           <a href="#pi-session-trimmer"><span class="menu-name">pi-session-trimmer</span><span class="menu-note">Image recall for Pi</span></a>
-          <a href="#pi-freehand"><span class="menu-name">pi-freehand</span><span class="menu-note">Token use for Pi</span></a>
           <a href="#session-namer"><span class="menu-name">session-namer</span><span class="menu-note">Titles for coding agents</span></a>
         </div>
       </div>
@@ -48,7 +47,7 @@
     <section class="hero" id="about" aria-labelledby="name">
       <div class="intro">
         <h1 id="name">Terence<span>.</span>L</h1>
-        <p>I build tools for coding agents and macOS. My plugins recall images, name sessions and show token use; Coronagraph monitors the system.</p>
+        <p>I build tools for coding agents and macOS. My plugins recall images and name sessions; Coronagraph monitors the system.</p>
         <a class="cut" href="#products">Explore products <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="section-drawing" role="img" aria-label="An open concrete studio with floor-to-ceiling garden windows behind a sunken lounge. A narrow skylight in the flat concrete roof lights the worktable between the kitchen and the raised bed.">
@@ -81,7 +80,7 @@
         </div>
         <div class="timeline">
           <div class="scale" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
-          <input id="time" type="range" min="0" max="1440" value="540" step="5" aria-label="Time at home and in both plugin examples" aria-valuetext="09:00">
+          <input id="time" type="range" min="0" max="1440" value="540" step="5" aria-label="Time at home and in the plugin example" aria-valuetext="09:00">
         </div>
       </div>
     </section>
@@ -112,21 +111,6 @@
               <div class="actions">
                 <button aria-expanded="false" aria-controls="trimmer" hidden>Try trimming <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
                 <a href="https://github.com/terencedotl/pi-session-trimmer" aria-label="GitHub repository for pi-session-trimmer">GitHub <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
-              </div>
-            </div>
-          </article>
-          <article id="pi-freehand" aria-labelledby="freehand-title">
-            <figure class="scene">
-              <img src="assets/lounge.webp" alt="A low sofa beside a garden window overlooking a maple tree" width="480" height="358">
-              <canvas id="library" width="480" height="358" aria-label="The sunken lounge by the garden windows" role="img" hidden></canvas>
-              <figcaption hidden><time>09:00</time></figcaption>
-            </figure>
-            <div>
-              <h3 id="freehand-title">pi-freehand</h3>
-              <p>Shorten Pi’s built-in documentation guide and see token usage, elapsed time and estimated context use in your terminal.</p>
-              <div class="actions">
-                <button aria-expanded="false" aria-controls="freehand" hidden>Try the meter <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-                <span>Local preview</span>
               </div>
             </div>
           </article>
@@ -162,26 +146,6 @@
             <img src="assets/desk.webp" alt="">
             <div><span>Reference</span><img src="assets/desk.webp" alt=""></div>
             <div><span>Reference</span><img src="assets/desk.webp" alt=""></div>
-          </div>
-        </div>
-        <div id="freehand" class="demo" role="region" aria-labelledby="meter-heading" hidden>
-          <div>
-            <h4 id="meter-heading">Sample run</h4>
-            <p>Pick a step to see the time of day and the totals so far.</p>
-            <div class="steps" role="group" aria-label="Sample task step">
-              <button aria-pressed="true">Read file</button>
-              <button aria-pressed="false">Edit code</button>
-              <button aria-pressed="false">Run tests</button>
-            </div>
-          </div>
-          <div aria-live="polite" aria-atomic="true">
-            <dl class="readings">
-              <div><dt>Input tokens</dt><dd></dd></div>
-              <div><dt>Output tokens</dt><dd></dd></div>
-              <div><dt>Elapsed</dt><dd></dd></div>
-            </dl>
-            <div class="usage"><span>Estimated context</span><span id="usage"></span></div>
-            <meter aria-label="Estimated context use in tokens" min="0" max="32000" value="0"></meter>
           </div>
         </div>
       </div>

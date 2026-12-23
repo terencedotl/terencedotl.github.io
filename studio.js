@@ -13,10 +13,6 @@ const demos = document.querySelectorAll('button[aria-controls]');
 const trim = document.querySelector('#trim');
 const imageStatus = document.querySelector('#image-status');
 const copies = document.querySelector('.copies');
-const steps = document.querySelectorAll('.steps button');
-const readings = document.querySelectorAll('.readings dd');
-const meter = document.querySelector('meter');
-const usage = document.querySelector('#usage');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const minutesPerDay = Number(time.max);
 const cycleDuration = 48000;
@@ -26,11 +22,7 @@ let frame;
 let lastTick;
 let renderHouse;
 
-const example = [
-  { hour: 9, input: 3120, output: 165, elapsed: 4, context: 4560 },
-  { hour: 14, input: 7940, output: 638, elapsed: 17, context: 6230 },
-  { hour: 17, input: 14520, output: 864, elapsed: 29, context: 8240 },
-];
+const sampleHours = [9, 14, 17];
 let activeStep = -1;
 
 function showMessage(container, index) {
@@ -42,16 +34,9 @@ function showMessage(container, index) {
 function showStep(index) {
   if (index === activeStep) return;
   activeStep = index;
-  const { input, output, elapsed, context } = example[index];
   copies.classList.toggle('trimmed', index === 1);
   showMessage(trim, index === 1 ? 1 : 0);
   showMessage(imageStatus, index);
-  steps.forEach((step, i) => step.setAttribute('aria-pressed', String(i === index)));
-  readings[0].textContent = input.toLocaleString('en-US');
-  readings[1].textContent = output.toLocaleString('en-US');
-  readings[2].textContent = elapsed + 's';
-  usage.textContent = `${context.toLocaleString('en-US')} / ${meter.max.toLocaleString('en-US')}`;
-  meter.value = context;
 }
 
 // Warm paper, late sunlight, blue hour and midnight. Keep the text legible during twilight.
@@ -176,8 +161,7 @@ for (const button of demos) {
     document.querySelector('.demo:not([hidden])')?.scrollIntoView({ block: 'nearest' });
   });
 }
-trim.addEventListener('click', () => seek(example[activeStep === 1 ? 2 : 1].hour * 60));
-steps.forEach((step, i) => step.addEventListener('click', () => seek(example[i].hour * 60)));
+trim.addEventListener('click', () => seek(sampleHours[activeStep === 1 ? 2 : 1] * 60));
 
 for (let i = 1; i <= 68; i++) {
   const star = document.createElementNS(stars.namespaceURI, 'circle');

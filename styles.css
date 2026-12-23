@@ -316,8 +316,8 @@ h2 { font-size: clamp(1.65rem, 2.1vw, 2.3rem); letter-spacing: .1em; }
   text-transform: uppercase;
 }
 .projects { container-type: inline-size; margin-top: 2rem; }
-.plugin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem var(--edge); }
-.plugin-grid article { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; min-width: 0; }
+.plugin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--edge); }
+.plugin-grid article { display: grid; grid-template-columns: minmax(0, 37%) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 2vw, 2.4rem); min-width: 0; }
 figure { --caption-height: 2rem; position: relative; margin: 0; height: 100%; min-height: 13.5rem; overflow: hidden; }
 figure :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
 figure canvas { height: calc(100% - var(--caption-height)); }
@@ -332,7 +332,7 @@ figcaption {
   color: var(--sun);
   background: var(--ink);
 }
-.plugin-grid figure { width: 100%; height: auto; min-height: 0; aspect-ratio: 5 / 4; }
+.plugin-grid figure { width: 100%; height: auto; min-height: 0; aspect-ratio: 6 / 5; }
 .title-plate { background: var(--ink); }
 .title-samples {
   position: absolute;
@@ -340,14 +340,12 @@ figcaption {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: .55rem clamp(.8rem, 5%, 1.2rem);
+  padding: .5rem clamp(.8rem, 5%, 1.2rem);
 }
 .title-samples div {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: .55rem;
-  padding: .4rem 0;
+  gap: .1rem;
+  padding: .3rem 0;
   border-bottom: 1px solid #3d4448;
 }
 .title-samples div:last-child { border-bottom: 0; }
@@ -373,7 +371,6 @@ h3 { font-size: clamp(1.5rem, 2vw, 2.25rem); letter-spacing: .035em; overflow-wr
   color: var(--paper);
   background: var(--ink);
 }
-.steps :focus-visible { outline-color: var(--sun); }
 h4 { font-size: 1.6rem; }
 .demo p { max-width: 36ch; color: #e1e0da; margin: .7rem 0 1.5rem; }
 /* Reserve space for the longest message and button label in each state. */
@@ -387,16 +384,7 @@ h4 { font-size: 1.6rem; }
 .copies.trimmed div { outline: 1px dashed var(--sun); outline-offset: -1px; }
 .copies.trimmed div img { clip-path: inset(0 100% 0 0); }
 .copies span { color: var(--sun); font-size: 1rem; }
-.steps { display: flex; gap: 1.3rem; }
-.steps button { color: var(--paper); border-bottom: 2px solid transparent; }
-.steps :is(:hover, [aria-pressed="true"]) { color: var(--sun); border-color: currentColor; }
-.readings, .usage { display: flex; justify-content: space-between; }
 dd { font: 500 clamp(2rem, 3.3vw, 3.7rem)/1.15 var(--display); margin-top: .4rem; }
-.usage { margin-top: 1.8rem; }
-meter { display: block; appearance: none; width: 100%; height: .55rem; background: #555a5c; border: 0; margin-top: .65rem; }
-meter::-webkit-meter-bar { background: none; border: none; border-radius: 0; }
-meter::-webkit-meter-optimum-value { background: var(--sun); }
-meter::-moz-meter-bar { background: var(--sun); }
 
 #skills {
   display: grid;
@@ -455,7 +443,6 @@ footer { min-height: 6.5rem; gap: 1rem; letter-spacing: .08em; }
   .intro .cut { padding-inline: 1rem; gap: 1rem; font-size: .88rem; }
   .clock { gap: .65rem; }
   #play { margin-left: .25rem; }
-  .steps { gap: .8rem; }
   .demo { grid-template-columns: 1fr; }
   .demo p { max-width: none; margin: .65rem 0; }
   .copies img { aspect-ratio: 1.7; }
@@ -499,9 +486,6 @@ footer { min-height: 6.5rem; gap: 1rem; letter-spacing: .08em; }
   .demo { margin: -.2rem 0 0; gap: 1.3rem; }
   .copies span { font-size: .86rem; }
   .copies img { aspect-ratio: .8; }
-  .readings { font-size: .92rem; }
-  dd { font-size: 1.6rem; }
-  .steps, .usage { font-size: 1rem; }
   #skills { grid-template-columns: 1fr; gap: .2rem; padding-block: 1.2rem; }
   #skills h2 { grid-row: auto; }
   summary { width: 100%; justify-content: space-between; }
@@ -539,10 +523,6 @@ footer { min-height: 6.5rem; gap: 1rem; letter-spacing: .08em; }
   .demo > div { min-width: 0; }
   #trim { padding-inline: .55rem; }
   .copies span { font-size: min(.86rem, 7.5cqi); }
-  .readings, .usage { display: grid; gap: .5rem; }
-  .readings div { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-  dd { margin: 0; }
-  .steps { gap: .45rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
