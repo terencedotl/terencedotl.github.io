@@ -7,8 +7,8 @@
   <meta name="description" content="Terence.L builds tools for coding agents and macOS. Explore Coronagraph, session-namer and pi-session-trimmer.">
   <title>Terence.L — Tools for coding agents</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <link rel="preload" href="assets/studio.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261223b">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/studio-480.avif 480w, assets/studio-800.avif 800w, assets/studio-1100.avif 1100w, assets/studio-1400.avif 1400w, assets/studio-1774.avif 1774w" imagesizes="(max-width: 46rem) 100vw, 67vw">
+  <link rel="stylesheet" href="styles.css?v=20261224a">
   <script src="house.js?v=20261223b" defer></script>
   <script src="studio.js?v=20261223b" defer></script>
   <script src="assets/nav.js?v=20261223b" defer></script>
@@ -51,11 +51,11 @@
         <a class="cut" href="#products">Explore products <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="section-drawing" role="img" aria-label="An open concrete studio with floor-to-ceiling garden windows behind a sunken lounge. A narrow skylight in the flat concrete roof lights the worktable between the kitchen and the raised bed.">
-        <img class="studio" src="assets/studio.webp" alt="" width="1774" height="887" fetchpriority="high">
-        <img id="chair" src="assets/chair.webp" alt="" hidden>
-        <img id="routine" src="assets/routine.webp" alt="" hidden>
-        <img id="reader" src="assets/reading.webp" alt="" hidden>
-        <img id="sleep" src="assets/sleep.webp" alt="" hidden>
+        <picture><source type="image/avif" srcset="assets/studio-480.avif 480w, assets/studio-800.avif 800w, assets/studio-1100.avif 1100w, assets/studio-1400.avif 1400w, assets/studio-1774.avif 1774w" sizes="(max-width: 46rem) 100vw, 67vw"><img class="studio" src="assets/studio.webp" alt="" width="1774" height="887" fetchpriority="high"></picture>
+        <picture><source type="image/avif" srcset="assets/chair.avif"><img id="chair" src="assets/chair.webp" alt="" hidden decoding="async"></picture>
+        <picture><source type="image/avif" srcset="assets/routine.avif"><img id="routine" src="assets/routine.webp" alt="" hidden decoding="async"></picture>
+        <picture><source type="image/avif" srcset="assets/reading.avif"><img id="reader" src="assets/reading.webp" alt="" hidden decoding="async"></picture>
+        <picture><source type="image/avif" srcset="assets/sleep.avif"><img id="sleep" src="assets/sleep.webp" alt="" hidden decoding="async"></picture>
         <canvas id="house" width="1774" height="760" hidden></canvas>
         <svg class="sun-path" viewBox="0 -72 1774 832" aria-hidden="true">
           <g id="stars" fill="#f3f6ff" opacity="0"></g>
@@ -93,14 +93,14 @@
           <a class="cut" href="coronagraph/index.html">Explore Coronagraph <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <figure class="feature-shot">
-          <img src="assets/coronagraph-ai-usage.webp" width="1920" height="1344" alt="Coronagraph AI Usage window in English showing today and 30-day costs, token and request totals, quota balances and weekly limits." loading="lazy">
+          <picture><source type="image/avif" srcset="assets/coronagraph-ai-usage-640.avif 640w, assets/coronagraph-ai-usage-960.avif 960w, assets/coronagraph-ai-usage-1280.avif 1280w, assets/coronagraph-ai-usage-1920.avif 1920w" sizes="(max-width: 46rem) 100vw, 50vw"><img src="assets/coronagraph-ai-usage.webp" width="1920" height="1344" alt="Coronagraph AI Usage window in English showing today and 30-day costs, token and request totals, quota balances and weekly limits." loading="lazy" decoding="async"></picture>
         </figure>
       </article>
       <div class="projects">
         <div class="plugin-grid">
           <article id="pi-session-trimmer" aria-labelledby="trimmer-title">
             <figure class="scene">
-              <img src="assets/desk.webp" alt="The studio desk in the morning light" width="480" height="352">
+              <picture><source type="image/avif" srcset="assets/desk.avif"><img src="assets/desk.webp" alt="The studio desk in the morning light" width="480" height="352" decoding="async"></picture>
               <canvas id="desk" width="480" height="352" aria-label="The desk under the skylight" role="img" hidden></canvas>
             </figure>
             <div>
@@ -114,7 +114,7 @@
           </article>
           <article id="session-namer" aria-labelledby="namer-title">
             <figure class="scene">
-              <img src="assets/lounge.webp" alt="A low sofa beside a garden window overlooking a maple tree" width="480" height="358">
+              <picture><source type="image/avif" srcset="assets/lounge.avif"><img src="assets/lounge.webp" alt="A low sofa beside a garden window overlooking a maple tree" width="480" height="358" decoding="async"></picture>
               <canvas id="library" width="480" height="358" aria-label="The sunken lounge by the garden windows" role="img" hidden></canvas>
             </figure>
             <div>
@@ -137,9 +137,9 @@
             <button class="cut" id="trim"><span>Trim duplicates</span><span>Recall images</span></button>
           </div>
           <div class="copies" aria-hidden="true">
-            <img src="assets/desk.webp" alt="">
-            <div><span>Reference</span><img src="assets/desk.webp" alt=""></div>
-            <div><span>Reference</span><img src="assets/desk.webp" alt=""></div>
+            <picture><source type="image/avif" srcset="assets/desk.avif"><img src="assets/desk.webp" alt=""></picture>
+            <div><span>Reference</span><picture><source type="image/avif" srcset="assets/desk.avif"><img src="assets/desk.webp" alt=""></picture></div>
+            <div><span>Reference</span><picture><source type="image/avif" srcset="assets/desk.avif"><img src="assets/desk.webp" alt=""></picture></div>
           </div>
         </div>
       </div>

@@ -92,6 +92,7 @@ a, button, summary {
 }
 :is(a, button, summary):hover { color: var(--gold); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+picture { display: contents; }
 img { display: block; max-width: 100%; }
 .symbols { position: absolute; width: 0; height: 0; }
 .icon { width: 1.32rem; height: 1.32rem; stroke: currentColor; stroke-width: 1.6; fill: none; }
@@ -345,7 +346,7 @@ h4 { font-size: 1.6rem; }
 :is(#image-status, #trim) span { grid-area: 1 / 1; }
 .copies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2%; }
 .copies div { background: #353939; display: grid; place-items: center; overflow: hidden; }
-.copies div > * { grid-area: 1 / 1; }
+.copies div > *, .copies div picture > * { grid-area: 1 / 1; }
 .copies img { width: 100%; aspect-ratio: 1.2; object-fit: cover; transition: clip-path .45s cubic-bezier(.17,.75,.2,1); clip-path: inset(0); }
 .copies.trimmed div { outline: 1px dashed var(--sun); outline-offset: -1px; }
 .copies.trimmed div img { clip-path: inset(0 100% 0 0); }
