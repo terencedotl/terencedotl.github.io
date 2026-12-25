@@ -8,7 +8,7 @@
   <title>Terence.L — Tools for coding agents</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/studio-480.avif 480w, assets/studio-800.avif 800w, assets/studio-1100.avif 1100w, assets/studio-1400.avif 1400w, assets/studio-1774.avif 1774w" imagesizes="(max-width: 46rem) 100vw, 67vw">
-  <link rel="stylesheet" href="styles.css?v=20261224a">
+  <link rel="stylesheet" href="styles.css?v=20261224b">
   <script src="house.js?v=20261223b" defer></script>
   <script src="studio.js?v=20261223b" defer></script>
   <script src="assets/nav.js?v=20261223b" defer></script>
@@ -44,7 +44,7 @@
     </nav>
   </header>
   <main id="main">
-    <section class="hero" id="about" aria-labelledby="name">
+    <section class="hero inset" id="about" aria-labelledby="name">
       <div class="intro">
         <h1 id="name">Terence<span>.</span>L</h1>
         <p>Specializes in tools for coding agents and macOS apps. Builds plugins for image recall and session naming, plus Coronagraph for local system monitoring.</p>
@@ -146,10 +146,12 @@
     </section>
     <section id="skills" class="inset" aria-labelledby="skills-title">
       <h2 id="skills-title">Agent skills</h2>
-      <details><summary>Notion PARA</summary><p>Organize notes, tasks and projects in Notion using PARA.</p></details>
-      <details><summary>Home Repo Setup</summary><p>Set up a shared repository to coordinate work across independent projects.</p></details>
-      <details><summary>Manage Releases</summary><p>Check versions and prepare releases for GitHub and npm.</p></details>
-      <details><summary>Material 3 Expressive UI</summary><p>Apply Material 3 Expressive design guidance when building interfaces.</p></details>
+      <div class="skills-list">
+        <details><summary>Notion PARA</summary><p>Organize notes, tasks and projects in Notion using PARA.</p></details>
+        <details><summary>Home Repo Setup</summary><p>Set up a shared repository to coordinate work across independent projects.</p></details>
+        <details><summary>Manage Releases</summary><p>Check versions and prepare releases for GitHub and npm.</p></details>
+        <details><summary>Material 3 Expressive UI</summary><p>Apply Material 3 Expressive design guidance when building interfaces.</p></details>
+      </div>
     </section>
   </main>
   <footer class="inset" id="contact">
