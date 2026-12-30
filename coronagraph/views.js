@@ -6,7 +6,10 @@ const nearby = preloadViews && new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
     nearby.unobserve(target);
-    for (const option of target.querySelectorAll('a:not([aria-current])')) {
+    // The selected effect can still be showing a static poster.
+    const displayed = target.closest('section').querySelector('.cg-shot img').src;
+    for (const option of target.querySelectorAll('a')) {
+      if (option.href === displayed) continue;
       const preview = new Image();
       preview.fetchPriority = 'low';
       preview.src = option.href;
